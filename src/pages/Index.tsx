@@ -445,7 +445,7 @@ export default function Index() {
           <RippleAvatar alt="Mateus Werneck" className="avatar" config={tweakToConfig(tweak)} />
         </button>
         <div>
-          <div className="header-name">Mateus Werneck</div>
+          <h1 className="header-name">Mateus Werneck</h1>
           <div className="header-role">Fullstack &amp; Mobile Engineer</div>
         </div>
       </div>
@@ -470,7 +470,7 @@ export default function Index() {
       <ShaderTweakModal open={tweakOpen} onClose={() => setTweakOpen(false)} tweak={tweak} setTweak={setTweak} />
 
       <section className="index-section reveal">
-        <div className="section-label">Find me</div>
+        <h2 className="section-label">Find me</h2>
         <p style={{ fontSize: 14, color: 'var(--site-muted)', lineHeight: 1.7 }}>
           Find me on{' '}
           <a className="inline-link" href="https://github.com/Mwrnk" target="_blank" rel="noopener noreferrer">GitHub</a>,{' '}
@@ -481,7 +481,7 @@ export default function Index() {
       </section>
 
       <section className="index-section reveal">
-        <div className="section-label">Work</div>
+        <h2 className="section-label">Work</h2>
         <div className="bento">
           <div className="bento-cell tall">
             <div className="bento-placeholder"><span className="bento-placeholder-label">component</span></div>

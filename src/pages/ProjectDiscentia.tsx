@@ -50,7 +50,7 @@ export default function ProjectDiscentia() {
           </div>
           <h1 className="project-title">Discentia</h1>
         </div>
-        <div className="project-meta">2024</div>
+        <time className="project-meta" dateTime="2024">2024</time>
 
         <section className="prose-section" id="overview">
           <h2>Overview</h2>
