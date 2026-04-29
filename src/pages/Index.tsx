@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { DotmSquare1 } from '@/components/ui/dotm-square-1'
 import { RippleAvatar, DEFAULT_SHADER_CONFIG, type ShaderConfig } from '../components/RippleAvatar'
@@ -99,7 +100,7 @@ function FinderModal({ open, onClose }: { open: boolean; onClose: () => void }) 
     return () => document.removeEventListener('keydown', handler)
   }, [onClose])
 
-  return (
+  return createPortal(
     <div
       className={`modal-backdrop${open ? ' open' : ''}`}
       role="dialog"
@@ -196,7 +197,8 @@ function FinderModal({ open, onClose }: { open: boolean; onClose: () => void }) 
         </div>
         <div className="finder-statusbar">1 item</div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
@@ -287,7 +289,7 @@ function ShaderTweakModal({ open, onClose, tweak, setTweak }: {
 
   const set = (patch: Partial<TweakState>) => setTweak({ ...tweak, ...patch })
 
-  return (
+  return createPortal(
     <div
       className={`modal-backdrop${open ? ' open' : ''}`}
       role="dialog"
@@ -413,7 +415,8 @@ function ShaderTweakModal({ open, onClose, tweak, setTweak }: {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
