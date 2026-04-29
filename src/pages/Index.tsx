@@ -104,16 +104,24 @@ function FinderModal({ open, onClose }: { open: boolean; onClose: () => void }) 
       className={`modal-backdrop${open ? ' open' : ''}`}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="finder-dialog-title"
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className="finder-window">
         <div className="finder-titlebar">
           <div className="finder-traffic">
-            <div className="finder-dot red" onClick={onClose} title="Close" />
+            <div
+              className="finder-dot red"
+              role="button"
+              tabIndex={0}
+              aria-label="Close"
+              onClick={onClose}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onClose() }}
+            />
             <div className="finder-dot yellow" />
             <div className="finder-dot green" />
           </div>
-          <div className="finder-title">Projects</div>
+          <div className="finder-title" id="finder-dialog-title">Projects</div>
         </div>
         <div className="finder-toolbar">
           <div className="finder-nav-group">
@@ -284,6 +292,7 @@ function ShaderTweakModal({ open, onClose, tweak, setTweak }: {
       className={`modal-backdrop${open ? ' open' : ''}`}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="shader-dialog-title"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className="tweak-dialog">
@@ -291,11 +300,18 @@ function ShaderTweakModal({ open, onClose, tweak, setTweak }: {
         <div className="finder-window tweak-window">
           <div className="finder-titlebar">
             <div className="finder-traffic">
-              <div className="finder-dot red" onClick={onClose} title="Close" />
+              <div
+                className="finder-dot red"
+                role="button"
+                tabIndex={0}
+                aria-label="Close"
+                onClick={onClose}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onClose() }}
+              />
               <div className="finder-dot yellow" />
               <div className="finder-dot green" />
             </div>
-            <div className="finder-title">Shader Tweaks</div>
+            <div className="finder-title" id="shader-dialog-title">Shader Tweaks</div>
           </div>
 
           <div className="tweak-controls">
