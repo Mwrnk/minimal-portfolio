@@ -449,6 +449,20 @@ body {
 }
 .finder-sidebar-icon { font-size: 12px; width: 14px; text-align: center; flex-shrink: 0; }
 
+.finder-sidebar-gap { height: 16px; }
+
+.finder-tag-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+.finder-tag-dot--green  { background: #4caf50; }
+.finder-tag-dot--blue   { background: #2196f3; }
+.finder-tag-dot--orange { background: #ff9800; }
+
 /* === Content pane === */
 .finder-content {
   flex: 1;

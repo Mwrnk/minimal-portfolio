@@ -131,16 +131,16 @@ function FinderModal({ open, onClose }: { open: boolean; onClose: () => void }) 
             <div className="finder-sidebar-item">
               <span className="finder-sidebar-icon">📁</span> Projects
             </div>
-            <div style={{ height: 16 }} />
+            <div className="finder-sidebar-gap" />
             <div className="finder-sidebar-section">Tags</div>
             <div className="finder-sidebar-item">
-              <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: '#4caf50', marginRight: 2, flexShrink: 0 }} /> Web
+              <span className="finder-tag-dot finder-tag-dot--green" /> Web
             </div>
             <div className="finder-sidebar-item">
-              <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: '#2196f3', marginRight: 2, flexShrink: 0 }} /> Mobile
+              <span className="finder-tag-dot finder-tag-dot--blue" /> Mobile
             </div>
             <div className="finder-sidebar-item">
-              <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: '#ff9800', marginRight: 2, flexShrink: 0 }} /> AI
+              <span className="finder-tag-dot finder-tag-dot--orange" /> AI
             </div>
           </div>
           <div className="finder-content">
