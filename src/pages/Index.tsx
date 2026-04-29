@@ -427,7 +427,7 @@ export default function Index() {
   const containerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const reveals = document.querySelectorAll<HTMLElement>('.reveal')
+    const reveals = containerRef.current?.querySelectorAll<HTMLElement>('.reveal') ?? []
     if (!('IntersectionObserver' in window)) {
       reveals.forEach((el) => el.classList.add('visible'))
       return
@@ -444,11 +444,11 @@ export default function Index() {
     )
 
     reveals.forEach((el, i) => {
-      ;(el as HTMLElement).style.transitionDelay = `${i * 70}ms`
+      el.style.transitionDelay = `${i * 70}ms`
       observer.observe(el)
     })
 
-    setTimeout(() => reveals.forEach((el) => el.classList.add('visible')), 800)
+    setTimeout(() => reveals.forEach((el) => { if (!el.classList.contains('visible')) el.classList.add('visible') }), 800)
     return () => observer.disconnect()
   }, [])
 

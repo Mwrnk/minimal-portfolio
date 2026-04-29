@@ -2,20 +2,20 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 
 export default function ProjectDiscentia() {
-  const navLinksRef = useRef<NodeListOf<HTMLAnchorElement> | null>(null)
+  const contentRef = useRef<HTMLElement>(null)
+  const navListRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>('.prose-section[id]')
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-list .nav-item a')
-    navLinksRef.current = navLinks
+    const sections = contentRef.current?.querySelectorAll<HTMLElement>('.prose-section[id]') ?? []
+    const navLinks = navListRef.current?.querySelectorAll<HTMLAnchorElement>('.nav-item a') ?? []
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
             navLinks.forEach((a) => a.classList.remove('active'))
-            const active = document.querySelector<HTMLAnchorElement>(
-              `.nav-list a[href="#${e.target.id}"]`
+            const active = navListRef.current?.querySelector<HTMLAnchorElement>(
+              `a[href="#${e.target.id}"]`
             )
             if (active) active.classList.add('active')
           }
@@ -34,7 +34,7 @@ export default function ProjectDiscentia() {
         <Link className="back-link" to="/">
           <span>←</span> Index
         </Link>
-        <ul className="nav-list" id="navList">
+        <ul className="nav-list" id="navList" ref={navListRef}>
           <li className="nav-item"><a href="#overview">Overview</a></li>
           <li className="nav-item"><a href="#motivation">Motivation</a></li>
           <li className="nav-item"><a href="#features">Features</a></li>
@@ -43,7 +43,7 @@ export default function ProjectDiscentia() {
         </ul>
       </aside>
 
-      <main className="project-content">
+      <main className="project-content" ref={contentRef}>
         <div className="project-header">
           <div className="project-logo">
             <img src="/assets/discenti.svg" alt="Discentia" />
